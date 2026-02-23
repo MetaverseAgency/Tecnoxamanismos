@@ -6,7 +6,7 @@
     <title>Tecno-Xamanismos | EBAT</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts para replicar a tipografia do infográfico -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
@@ -25,15 +25,11 @@
                         neonPurple: '#b026ff',
                         neonPink: '#ff1493',
                     },
-                    backgroundImage: {
-                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-                    }
                 }
             }
         }
     </script>
     <style>
-        /* Estilos personalizados com a imagem de fundo oficial */
         body {
             background-color: #040210;
             color: #ffffff;
@@ -41,13 +37,13 @@
             position: relative;
         }
 
-        /* Brilhos difusos no fundo (Nebulosas) para manter o clima cósmico */
+        /* Brilhos difusos no fundo (Nebulosas) */
         .glow-orb {
             position: fixed;
             border-radius: 50%;
             filter: blur(100px);
             z-index: -10;
-            opacity: 0.4;
+            opacity: 0.3;
             pointer-events: none;
         }
         
@@ -56,12 +52,8 @@
         .orb-3 { bottom: -10%; left: 20%; width: 40vw; height: 40vw; background: radial-gradient(circle, rgba(255,20,147,0.2) 0%, rgba(0,0,0,0) 70%); }
 
         /* Texto Néon */
-        .text-glow-purple {
-            text-shadow: 0 0 10px rgba(176,38,255,0.8), 0 0 20px rgba(176,38,255,0.4);
-        }
-        .text-glow-blue {
-            text-shadow: 0 0 10px rgba(0,240,255,0.8), 0 0 20px rgba(0,240,255,0.4);
-        }
+        .text-glow-purple { text-shadow: 0 0 10px rgba(176,38,255,0.8), 0 0 20px rgba(176,38,255,0.4); }
+        .text-glow-blue { text-shadow: 0 0 10px rgba(0,240,255,0.8), 0 0 20px rgba(0,240,255,0.4); }
 
         /* Linhas de Circuito Horizontais */
         .circuit-line {
@@ -69,7 +61,7 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            margin: 2rem 0;
+            margin: 3rem 0;
             position: relative;
         }
         .circuit-line::before, .circuit-line::after {
@@ -82,12 +74,12 @@
             background: linear-gradient(90deg, rgba(176,38,255,0.8) 0%, rgba(0,240,255,0.8) 50%, rgba(0,0,0,0) 100%);
         }
         .circuit-node {
-            width: 6px;
-            height: 6px;
+            width: 8px;
+            height: 8px;
             background-color: #00f0ff;
             border-radius: 50%;
-            margin: 0 10px;
-            box-shadow: 0 0 10px #00f0ff, 0 0 5px #b026ff;
+            margin: 0 15px;
+            box-shadow: 0 0 12px #00f0ff, 0 0 6px #b026ff;
         }
 
         /* Foto do Curador com contorno Néon */
@@ -115,7 +107,14 @@
         }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col items-center pb-20">
+<body class="antialiased min-h-screen flex flex-col items-center">
+
+    <!-- Seletor de Idioma -->
+    <div class="fixed top-6 right-6 z-50 flex gap-3 text-sm font-display tracking-widest bg-deepSpace/60 p-2 px-4 rounded-full backdrop-blur-md border border-neonBlue/30 shadow-[0_0_15px_rgba(0,240,255,0.2)]">
+        <button id="btn-pt" onclick="setLanguage('pt')" class="lang-btn text-neonBlue font-bold hover:text-white transition-colors duration-300">PT</button>
+        <span class="text-gray-500">|</span>
+        <button id="btn-en" onclick="setLanguage('en')" class="lang-btn text-gray-400 hover:text-white transition-colors duration-300">EN</button>
+    </div>
 
     <!-- Fundo Dinâmico (Canvas + Nebulosas) -->
     <canvas id="circuit-canvas" class="fixed top-0 left-0 w-full h-full -z-20"></canvas>
@@ -123,88 +122,138 @@
     <div class="glow-orb orb-2"></div>
     <div class="glow-orb orb-3"></div>
 
-    <div class="max-w-4xl w-full px-6 pt-12 z-10">
-        
+    <div class="max-w-4xl w-full px-6 pt-20 z-10 pb-10">
+
         <!-- Seção Principal (Hero) -->
-        <main class="text-center mb-16 mt-8">
-            <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-white text-glow-purple uppercase">
-                Tecno-Xamanismos
+        <main class="text-center mb-16 mt-4">
+            <h1 data-i18n="heroTitle" class="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-white text-glow-purple uppercase">
+                Tecnoxamanismos
             </h1>
-            <h3 class="text-lg md:text-xl font-medium tracking-widest text-gray-300 mb-10 uppercase">
+            <h3 data-i18n="heroSubtitle" class="text-lg md:text-xl font-medium tracking-widest text-gray-300 mb-10 uppercase">
                 Sinergias entre Arte, Tecnologia e Cura
             </h3>
 
             <div class="text-base md:text-lg font-light space-y-2 mb-10">
-                <p>Simpósio MetaGallery, Rio de Janeiro</p>
-                <p class="text-neonBlue">25 de fevereiro de 2026 <span class="text-gray-500 mx-2">|</span> 18h</p>
+                <p data-i18n="heroLocation">Simpósio MetaGallery, Rio de Janeiro</p>
+                <p data-i18n="heroDate" class="text-neonBlue">25 de fevereiro de 2026 <span class="text-gray-500 mx-2">|</span> 18h</p>
             </div>
 
             <div class="max-w-2xl mx-auto italic text-lg md:text-xl font-light text-gray-200 leading-relaxed border-l-2 border-neonBlue pl-6 py-2 text-left md:text-center md:border-l-0 md:border-t-0 relative">
                 <span class="absolute -left-2 top-0 text-3xl text-neonPurple opacity-50 hidden md:block">"</span>
-                “É preciso dar mais atenção ao<br class="hidden md:block"> chamado conhecimento indígena”
+                <span data-i18n="heroQuote">“É preciso dar mais atenção ao<br class="hidden md:block"> chamado conhecimento indígena”</span>
                 <span class="absolute -right-2 bottom-0 text-3xl text-neonPurple opacity-50 hidden md:block">"</span>
-                <p class="text-sm not-italic text-gray-400 mt-4 md:text-center">— Guillermo Gómez-Peña</p>
+                <p data-i18n="heroAuthor" class="text-sm not-italic text-gray-400 mt-4 md:text-center">— Guillermo Gómez-Peña</p>
             </div>
         </main>
 
-        <!-- Separador Linha de Circuito -->
-        <div class="circuit-line">
-            <div class="circuit-node"></div>
-        </div>
-
-        <!-- Visão Geral do Projeto -->
-        <section class="mb-16 text-center">
-            <h2 class="font-display text-2xl md:text-3xl mb-8 tracking-widest uppercase text-white">Visão Geral do Projeto</h2>
-            <p class="text-gray-300 font-light leading-relaxed text-sm md:text-base max-w-3xl mx-auto text-justify md:text-center">
-                Simpósio <span class="font-medium text-white">Tecnoxamanismos</span> discute a confluência ado <span class="font-medium text-white">arte</span> e <span class="font-medium text-white">tecnologia</span> e <span class="font-medium text-white">tecnociência</span>. Reunirá artistas, <span class="font-medium text-white text-neonBlue">académicos, organizadores</span> e curadores do <span class="font-medium text-neonBlue">Brasil, Colômbia, França</span> e EUA, cujos trabalhos investigam esse nexo altamente interdisciplinar. O simpósio <span class="font-medium text-white">servirá</span> de base para a criação da <span class="font-medium text-white">exposição</span> Tecnoxamanismos: <span class="font-medium text-white">Sinergias</span> de Arte, Tecnologia e Cura, com curadoria do museus ao redor do mundo.
+        <!-- Resumo -->
+        <section class="mb-12 text-center">
+            <h2 data-i18n="abstractTitle" class="font-display text-xl md:text-2xl mb-6 tracking-widest uppercase text-neonPurple">Resumo</h2>
+            <p data-i18n="abstractText" class="text-gray-300 font-light leading-relaxed text-sm md:text-base max-w-3xl mx-auto text-justify md:text-center">
+                O Simpósio Tecnoxamanismos na MetaGallery serve como um fórum para discutir a confluência da arte com o xamanismo e a tecnociência. Reunirá artistas, acadêmicos, organizadores e curadores de destaque do Brasil, Colômbia, França e EUA, cujos trabalhos investigam esse nexo altamente interdisciplinar. O simpósio servirá de base para a criação da exposição <span class="text-white font-medium">Tecnoxamanismos: Sinergias de Arte, Tecnologia e Cura</span>, com curadoria do historiador e crítico de arte Edward Shanken, com o apoio da Fundação Andy Warhol. A exposição explorará como a união da arte com o xamanismo e a tecnociência pode catalisar a cura, expandindo a consciência e a interconexão, essenciais para a sobrevivência no Antropoceno. A exposição será inaugurada na Real Art Ways, nos EUA, em 2028 e aspira a viajar para museus ao redor do mundo.
             </p>
         </section>
 
-        <!-- Separador Linha de Circuito -->
-        <div class="circuit-line">
-            <div class="circuit-node"></div>
-        </div>
+        <!-- Separador -->
+        <div class="circuit-line"><div class="circuit-node"></div></div>
 
-        <!-- Participantes Destaques -->
-        <section class="mb-20">
-            <h2 class="font-display text-2xl md:text-3xl mb-10 tracking-widest uppercase text-center text-white">Participantes Destaques</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto text-center md:text-left">
-                <!-- Coluna 1 -->
-                <ul class="space-y-3 font-light text-gray-300 md:text-right">
-                    <li><span class="font-medium text-white">Isabelle Arvers</span> (FR)</li>
-                    <li><span class="font-medium text-white">Tania Fraga</span> (BR)</li>
-                    <li><span class="font-medium text-white">Malu Fragoso</span> (BR)</li>
-                    <li><span class="font-medium text-white">Walmeiri Ribeiro</span> (BR)</li>
-                </ul>
+        <!-- Visão Geral do Projeto -->
+        <section class="mb-12">
+            <h2 data-i18n="overviewTitle" class="font-display text-2xl md:text-3xl mb-8 tracking-widest uppercase text-center text-white">Visão Geral do Projeto</h2>
+            <div class="space-y-6 text-gray-300 font-light leading-relaxed text-sm md:text-base text-justify">
+                <p data-i18n="overviewText1">
+                    Como o impacto humano no meio ambiente nos últimos 100 anos supera em muito o de qualquer outro século na história da Terra, e como a despeciação sem precedentes e o aquecimento global ameaçam desencadear mudanças incalculáveis na vida em nosso planeta, devemos buscar e sintetizar diversas cosmologias, diversas tecnologias e diversas maneiras de nos relacionarmos conosco, com outros seres e com a própria Terra.
+                </p>
+                <p data-i18n="overviewText2">
+                    Os tecnoxamanismos estimularão a consciência crítica de como a combinação das propriedades visionárias e curativas da arte com as do xamanismo e da tecnociência pode nos ajudar a vislumbrar e nutrir um futuro mais saudável.
+                </p>
                 
-                <!-- Coluna 2 -->
-                <ul class="space-y-3 font-light text-gray-300 md:text-left">
-                    <li><span class="font-medium text-white">Fabiane Borges</span> (BR)</li>
-                    <li><span class="font-medium text-white">Cila McDowell</span> (BR)</li>
-                    <li><span class="font-medium text-white">Guto Nobrega</span> (BR)</li>
-                    <li><span class="font-medium text-white">Walmeiri Ribeiro</span> (BR)</li>
-                    <li><span class="font-medium text-white">Bárbara Santos</span> (CO)</li>
+                <h3 data-i18n="questionsTitle" class="text-xl font-display text-neonBlue mt-8 mb-4">O simpósio e a exposição levantam diversas questões críticas:</h3>
+                <ul class="list-none space-y-4 pl-0 md:pl-6">
+                    <li class="relative pl-6"><span class="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-neonPurple shadow-[0_0_5px_#b026ff]"></span><span data-i18n="q1">Como os artistas contemporâneos estão se engajando com as diversas tradições xamânicas de cura e percepção de maneiras que honrem e beneficiem as culturas indígenas das quais elas se originam?</span></li>
+                    <li class="relative pl-6"><span class="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-neonPurple shadow-[0_0_5px_#b026ff]"></span><span data-i18n="q2">Qual é a relação entre as diversas tradições xamânicas em nível regional e global? Como podem elas se relacionar? Identificamos pontos em comum, respeitando as diferenças marcantes?</span></li>
+                    <li class="relative pl-6"><span class="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-neonPurple shadow-[0_0_5px_#b026ff]"></span><span data-i18n="q3">Como os artistas indígenas estão se engajando com tecnologias xamânicas e pós-industriais de maneiras que fortalecem suas comunidades e contribuem para os discursos da arte contemporânea?</span></li>
+                    <li class="relative pl-6"><span class="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-neonPurple shadow-[0_0_5px_#b026ff]"></span><span data-i18n="q4">Como diversas formas de tecnologia podem se combinar sinergicamente com diversas cosmologias de maneiras que contribuam para a cura local e global?</span></li>
+                    <li class="relative pl-6"><span class="absolute left-0 top-1.5 w-2 h-2 rounded-full bg-neonPurple shadow-[0_0_5px_#b026ff]"></span><span data-i18n="q5">E, de forma mais geral, como a arte pode contribuir para essa cura?</span></li>
                 </ul>
             </div>
         </section>
 
-        <!-- Separador Linha de Circuito -->
-        <div class="circuit-line">
-            <div class="circuit-node"></div>
-        </div>
+        <!-- Separador -->
+        <div class="circuit-line"><div class="circuit-node"></div></div>
 
-        <!-- O Curador -->
-        <section class="mt-16 flex flex-col md:flex-row items-center justify-between gap-10">
-            <div class="flex-1 text-center md:text-left">
-                <h2 class="font-display text-2xl md:text-3xl mb-6 tracking-widest uppercase text-white">O Curador</h2>
-                <p class="text-gray-300 font-light leading-relaxed text-sm md:text-base">
-                    <strong class="text-white font-medium">Edward Shanken:</strong> Reconhecido por investigar, há mais de duas décadas, as relações entre arte, ciência e tecnologia, Shanken é professor da University of California, Santa Cruz, e foi pesquisador visitante do grupo NANO, da UFRJ, em 2024.
+        <!-- Arte, Tecnologia e Cura -->
+        <section class="mb-12">
+            <h2 data-i18n="healingTitle" class="font-display text-2xl md:text-3xl mb-8 tracking-widest uppercase text-center text-white">Xamanismo como Metodologia</h2>
+            <div class="space-y-6 text-gray-300 font-light leading-relaxed text-sm md:text-base text-justify">
+                <p data-i18n="healingText1">
+                    A produtora cultural brasileira <span class="text-white font-medium">Fabiane Borges</span> afirma: <em class="text-neonBlue">“É importante ver o xamanismo como uma metodologia, como uma tecnologia para a produção de conhecimento”</em>. O mesmo pode ser dito da arte, que tem sido utilizada em uma ampla variedade de contextos de cura, do médico ao ecológico. A arte também está historicamente entrelaçada com a techne, palavra grega antiga para arte e raiz etimológica de tecnologia.
                 </p>
+                <p data-i18n="healingText2">
+                    A crescente adoção, pelas economias pós-industriais, de tecnologias indígenas ancestrais, desde o manejo do fogo e a agricultura sustentável até a legalização da medicina vegetal e da terapia assistida por psicodélicos, marca uma fusão de diversas metodologias de cura. Da mesma forma, o diálogo da arte contemporânea com as práticas xamânicas conecta domínios do conhecimento e amplia o potencial da arte para curar e vislumbrar o futuro.
+                </p>
+                <p data-i18n="healingText3">
+                    Acreditamos que revelar e honrar aquilo que foi apagado é, implicitamente, curativo. <span class="text-white font-medium">Tecnoxamanismos</span> desvenda a valorização das tecnologias “racionais” da ciência e a depreciação das tecnologias “irracionais” do xamanismo. Consideramos o xamanismo como uma forma genuína de tecnologia, um universo paralelo igualmente valorizado pela tecnociência; ou melhor, de uma perspectiva indígena, a tecnociência pode ser considerada uma forma genuína de tecnologia, um universo paralelo igualmente valorizado, embora mais destrutivo, ao xamanismo.
+                </p>
+            </div>
+        </section>
+
+        <!-- Separador -->
+        <div class="circuit-line"><div class="circuit-node"></div></div>
+
+        <!-- Participantes e Artistas -->
+        <section class="mb-16">
+            <h2 data-i18n="artistsTitle" class="font-display text-2xl md:text-3xl mb-8 tracking-widest uppercase text-center text-white">Artistas e Participantes</h2>
+            <p data-i18n="artistsText" class="text-gray-300 font-light leading-relaxed text-sm md:text-base text-center mb-8">
+                A exposição destacará exemplos experimentais e vivenciais da arte contemporânea internacional que incorporam tecnologias xamânicas e ritualísticas, frequentemente mescladas com tecnologias digitais, para catalisar estados expandidos de consciência.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-x-8 gap-y-4 text-center font-light text-neonBlue">
+                <span>Juan Downey</span>
+                <span>Gary Hill</span>
+                <span>Lu Yang</span>
+                <span>Enrico Mandirola</span>
+                <span>Tania Fraga</span>
+                <span>Lila Moore</span>
+                <span>Ernesto Neto</span>
+                <span>Guadaloupe Maravilla</span>
+                <span>Kim Jeong Han</span>
+                <span>Diana Domingues</span>
+                <span>JP Raether</span>
+                <span>Fabiane Borges</span>
+                <span>Guillermo Gomez-Peña</span>
+                <span>Bárbara Santos</span>
+                <span>Marina Abramovic</span>
+                <span>Viÿt Lê</span>
+                <span>Dohee Lee</span>
+                <span>Lawrence Lek</span>
+                <span>Anandha Ray</span>
+                <span>Choy Ka Fai</span>
+            </div>
+            
+            <p data-i18n="artistsFooter" class="text-gray-400 font-light text-sm text-center mt-8 italic">
+                Nossa intenção é apresentar o trabalho de artistas renomados juntamente com artistas menos conhecidos, emergentes, experimentais e difíceis de categorizar.
+            </p>
+        </section>
+
+        <!-- Separador -->
+        <div class="circuit-line"><div class="circuit-node"></div></div>
+
+        <!-- Curadoria / CCI -->
+        <section class="mt-16 mb-20 flex flex-col md:flex-row items-center justify-between gap-10">
+            <div class="flex-1 text-center md:text-left">
+                <h2 data-i18n="curatorTitle" class="font-display text-2xl md:text-3xl mb-6 tracking-widest uppercase text-white">Curadoria & Comitê</h2>
+                <div class="text-gray-300 font-light leading-relaxed text-sm md:text-base space-y-4">
+                    <p data-i18n="curatorText1">
+                        <strong class="text-white font-medium">Edward Shanken:</strong> Reconhecido por investigar, há mais de duas décadas, as relações entre arte, ciência e tecnologia, Shanken é professor da University of California, Santa Cruz, e foi pesquisador visitante do grupo NANO, da UFRJ, em 2024.
+                    </p>
+                    <p data-i18n="curatorText2">
+                        Acreditamos firmemente que a exposição deve ser guiada por muitas vozes, especialmente vozes indígenas. Para tanto, Shanken formará e presidirá um <span class="text-neonBlue font-medium">Comitê Consultivo Internacional (CCI)</span> que incluirá artistas indígenas e não indígenas, curadores, acadêmicos e curandeiros. A encomenda de novas obras colaborativas é parte integrante da exposição.
+                    </p>
+                </div>
             </div>
             
             <div class="flex-shrink-0 relative">
-                <!-- Efeito de fundo / circuito à volta da imagem -->
                 <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] border border-neonBlue/30 rounded-full animate-pulse z-0"></div>
                 <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] border border-neonPurple/20 rounded-full z-0"></div>
                 
@@ -218,14 +267,102 @@
 
     </div>
 
-    <!-- Script de Animação dos Circuitos (Tecno-Xamanismos) -->
+    <!-- Rodapé e Logo EBAT (Apenas no Final) -->
+    <footer class="w-full bg-deepSpace/80 border-t border-neonPurple/30 py-12 flex flex-col items-center justify-center relative z-10 backdrop-blur-sm mt-auto">
+        <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center p-2 shadow-[0_0_20px_rgba(255,255,255,0.3)] overflow-hidden mb-6 hover:scale-105 transition-transform duration-300">
+            <img src="https://raw.githubusercontent.com/MetaverseAgency/Tecnoxamanismos/1325c7eeb550eb6213157d67bd0bb7d453a81953/Escola%20Brasileira%20de%20Arte%20e%20Tecnologia%20(EBAT).pdf.png" alt="Logotipo EBAT" class="w-full h-full object-contain">
+        </div>
+        <p class="text-gray-500 font-light text-xs tracking-widest uppercase">Escola Brasileira de Arte e Tecnologia (EBAT)</p>
+    </footer>
+
+    <!-- Script de Traduções -->
+    <script>
+        const translations = {
+            pt: {
+                heroTitle: "Tecnoxamanismos",
+                heroSubtitle: "Sinergias entre Arte, Tecnologia e Cura",
+                heroLocation: "Simpósio MetaGallery, Rio de Janeiro",
+                heroDate: "25 de fevereiro de 2026 <span class=\"text-gray-500 mx-2\">|</span> 18h",
+                heroQuote: "“É preciso dar mais atenção ao<br class=\"hidden md:block\"> chamado conhecimento indígena”",
+                heroAuthor: "— Guillermo Gómez-Peña",
+                abstractTitle: "Resumo",
+                abstractText: "O Simpósio Tecnoxamanismos na MetaGallery serve como um fórum para discutir a confluência da arte com o xamanismo e a tecnociência. Reunirá artistas, acadêmicos, organizadores e curadores de destaque do Brasil, Colômbia, França e EUA, cujos trabalhos investigam esse nexo altamente interdisciplinar. O simpósio servirá de base para a criação da exposição <span class=\"text-white font-medium\">Tecnoxamanismos: Sinergias de Arte, Tecnologia e Cura</span>, com curadoria do historiador e crítico de arte Edward Shanken, com o apoio da Fundação Andy Warhol. A exposição explorará como a união da arte com o xamanismo e a tecnociência pode catalisar a cura, expandindo a consciência e a interconexão, essenciais para a sobrevivência no Antropoceno. A exposição será inaugurada na Real Art Ways, nos EUA, em 2028 e aspira a viajar para museus ao redor do mundo.",
+                overviewTitle: "Visão Geral do Projeto",
+                overviewText1: "Como o impacto humano no meio ambiente nos últimos 100 anos supera em muito o de qualquer outro século na história da Terra, e como a despeciação sem precedentes e o aquecimento global ameaçam desencadear mudanças incalculáveis na vida em nosso planeta, devemos buscar e sintetizar diversas cosmologias, diversas tecnologias e diversas maneiras de nos relacionarmos conosco, com outros seres e com a própria Terra.",
+                overviewText2: "Os tecnoxamanismos estimularão a consciência crítica de como a combinação das propriedades visionárias e curativas da arte com as do xamanismo e da tecnociência pode nos ajudar a vislumbrar e nutrir um futuro mais saudável.",
+                questionsTitle: "O simpósio e a exposição levantam diversas questões críticas:",
+                q1: "Como os artistas contemporâneos estão se engajando com as diversas tradições xamânicas de cura e percepção de maneiras que honrem e beneficiem as culturas indígenas das quais elas se originam?",
+                q2: "Qual é a relação entre as diversas tradições xamânicas em nível regional e global? Como podem elas se relacionar? Identificamos pontos em comum, respeitando as diferenças marcantes?",
+                q3: "Como os artistas indígenas estão se engajando com tecnologias xamânicas e pós-industriais de maneiras que fortalecem suas comunidades e contribuem para os discursos da arte contemporânea?",
+                q4: "Como diversas formas de tecnologia podem se combinar sinergicamente com diversas cosmologias de maneiras que contribuam para a cura local e global?",
+                q5: "E, de forma mais geral, como a arte pode contribuir para essa cura?",
+                healingTitle: "Xamanismo como Metodologia",
+                healingText1: "A produtora cultural brasileira <span class=\"text-white font-medium\">Fabiane Borges</span> afirma: <em class=\"text-neonBlue\">“É importante ver o xamanismo como uma metodologia, como uma tecnologia para a produção de conhecimento”</em>. O mesmo pode ser dito da arte, que tem sido utilizada em uma ampla variedade de contextos de cura, do médico ao ecológico. A arte também está historicamente entrelaçada com a techne, palavra grega antiga para arte e raiz etimológica de tecnologia.",
+                healingText2: "A crescente adoção, pelas economias pós-industriais, de tecnologias indígenas ancestrais, desde o manejo do fogo e a agricultura sustentável até a legalização da medicina vegetal e da terapia assistida por psicodélicos, marca uma fusão de diversas metodologias de cura. Da mesma forma, o diálogo da arte contemporânea com as práticas xamânicas conecta domínios do conhecimento e amplia o potencial da arte para curar e vislumbrar o futuro.",
+                healingText3: "Acreditamos que revelar e honrar aquilo que foi apagado é, implicitamente, curativo. <span class=\"text-white font-medium\">Tecnoxamanismos</span> desvenda a valorização das tecnologias “racionais” da ciência e a depreciação das tecnologias “irracionais” do xamanismo. Consideramos o xamanismo como uma forma genuína de tecnologia, um universo paralelo igualmente valorizado pela tecnociência; ou melhor, de uma perspectiva indígena, a tecnociência pode ser considerada uma forma genuína de tecnologia, um universo paralelo igualmente valorizado, embora mais destrutivo, ao xamanismo.",
+                artistsTitle: "Artistas e Participantes",
+                artistsText: "A exposição destacará exemplos experimentais e vivenciais da arte contemporânea internacional que incorporam tecnologias xamânicas e ritualísticas, frequentemente mescladas com tecnologias digitais, para catalisar estados expandidos de consciência.",
+                artistsFooter: "Nossa intenção é apresentar o trabalho de artistas renomados juntamente com artistas menos conhecidos, emergentes, experimentais e difíceis de categorizar.",
+                curatorTitle: "Curadoria & Comitê",
+                curatorText1: "<strong class=\"text-white font-medium\">Edward Shanken:</strong> Reconhecido por investigar, há mais de duas décadas, as relações entre arte, ciência e tecnologia, Shanken é professor da University of California, Santa Cruz, e foi pesquisador visitante do grupo NANO, da UFRJ, em 2024.",
+                curatorText2: "Acreditamos firmemente que a exposição deve ser guiada por muitas vozes, especialmente vozes indígenas. Para tanto, Shanken formará e presidirá um <span class=\"text-neonBlue font-medium\">Comitê Consultivo Internacional (CCI)</span> que incluirá artistas indígenas e não indígenas, curadores, acadêmicos e curandeiros. A encomenda de novas obras colaborativas é parte integrante da exposição."
+            },
+            en: {
+                heroTitle: "Technoshamanisms",
+                heroSubtitle: "Synergies between Art, Technology and Healing",
+                heroLocation: "MetaGallery Symposium, Rio de Janeiro",
+                heroDate: "February 25, 2026 <span class=\"text-gray-500 mx-2\">|</span> 18h",
+                heroQuote: "“We need to pay more attention to<br class=\"hidden md:block\"> so-called indigenous knowledge”",
+                heroAuthor: "— Guillermo Gómez-Peña",
+                abstractTitle: "Abstract",
+                abstractText: "The Technoshamanisms Symposium at MetaGallery serves as a forum to discuss the confluence of art with shamanism and technoscience. It will bring together prominent artists, academics, organizers, and curators from Brazil, Colombia, France, and the USA, whose work investigates this highly interdisciplinary nexus. The symposium will serve as the basis for creating the exhibition <span class=\"text-white font-medium\">Technoshamanisms: Synergies of Art, Technology and Healing</span>, curated by art historian and critic Edward Shanken, with the support of the Andy Warhol Foundation. The exhibition will explore how uniting art with shamanism and technoscience can catalyze healing, expanding consciousness and interconnection—essential for survival in the Anthropocene. The exhibition will open at Real Art Ways, USA, in 2028 and aspires to travel to museums around the world.",
+                overviewTitle: "Project Overview",
+                overviewText1: "As human impact on the environment over the past 100 years far outweighs that of any other century in Earth's history, and as unprecedented de-speciation and global warming threaten to unleash untold changes on life on our planet, we must seek and synthesize diverse cosmologies, diverse technologies, and diverse ways of relating to ourselves, to other beings, and to the Earth itself.",
+                overviewText2: "Technoshamanisms will stimulate critical awareness of how combining the visionary and healing properties of art with those of shamanism and technoscience can help us envision and nurture a healthier future.",
+                questionsTitle: "The symposium and exhibition raise several critical questions:",
+                q1: "How are contemporary artists engaging with diverse shamanic traditions of healing and perception in ways that honor and benefit the indigenous cultures from which they originate?",
+                q2: "What is the relationship between diverse shamanic traditions regionally and globally? How can they relate to one another? Do we identify commonalities while respecting marked differences?",
+                q3: "How are indigenous artists engaging with shamanic and post-industrial technologies in ways that empower their communities and contribute to contemporary art discourses?",
+                q4: "How can various forms of technology combine synergistically with diverse cosmologies in ways that contribute to local and global healing?",
+                q5: "And more generally, how can art contribute to this healing?",
+                healingTitle: "Shamanism as Methodology",
+                healingText1: "Brazilian cultural producer <span class=\"text-white font-medium\">Fabiane Borges</span> states: <em class=\"text-neonBlue\">“It is important to view shamanism as a methodology, as a technology for the production of knowledge”</em>. The same can be said of art, which has been used in a wide variety of healing contexts, from the medical to the ecological. Art is also historically intertwined with techne, the ancient Greek word for art and the etymological root of technology.",
+                healingText2: "The growing adoption by post-industrial economies of ancient indigenous technologies—from fire management and sustainable agriculture to the legalization of plant medicine and psychedelic-assisted therapy—marks a merging of diverse healing methodologies. Likewise, contemporary art's dialogue with shamanic practices bridges knowledge domains and expands art's potential to heal and envision the future.",
+                healingText3: "We believe that revealing and honoring what has been erased is implicitly healing. <span class=\"text-white font-medium\">Technoshamanisms</span> unravels the valorization of science's “rational” technologies and the depreciation of shamanism's “irrational” technologies. We consider shamanism a genuine form of technology, a parallel universe equally valued by technoscience; or rather, from an indigenous perspective, technoscience can be considered a genuine form of technology, a parallel universe equally valued, albeit more destructive, to shamanism.",
+                artistsTitle: "Artists and Participants",
+                artistsText: "The exhibition will highlight experimental and experiential examples of international contemporary art that incorporate shamanic and ritualistic technologies, often merged with digital technologies, to catalyze expanded states of consciousness.",
+                artistsFooter: "Our intention is to present the work of renowned artists alongside lesser-known, emerging, experimental, and difficult-to-categorize artists.",
+                curatorTitle: "Curator & Committee",
+                curatorText1: "<strong class=\"text-white font-medium\">Edward Shanken:</strong> Recognized for investigating the relationship between art, science, and technology for over two decades, Shanken is a professor at the University of California, Santa Cruz, and was a visiting researcher at the NANO group, UFRJ, in 2024.",
+                curatorText2: "We firmly believe the exhibition should be guided by many voices, especially indigenous ones. To this end, Shanken will form and chair an <span class=\"text-neonBlue font-medium\">International Advisory Committee (IAC)</span> that will include indigenous and non-indigenous artists, curators, academics, and healers. The commissioning of new collaborative works is an integral part of the exhibition."
+            }
+        };
+
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('text-neonBlue', 'font-bold');
+                btn.classList.add('text-gray-400');
+            });
+            const activeBtn = document.getElementById('btn-' + lang);
+            activeBtn.classList.remove('text-gray-400');
+            activeBtn.classList.add('text-neonBlue', 'font-bold');
+        }
+    </script>
+
+    <!-- Script de Animação dos Circuitos -->
     <script>
         const canvas = document.getElementById('circuit-canvas');
         const ctx = canvas.getContext('2d');
         let width, height;
         let particles = [];
 
-        // Ajusta o tamanho do canvas para ocupar a tela toda
         function resize() {
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
@@ -233,15 +370,13 @@
         window.addEventListener('resize', resize);
         resize();
 
-        // Classe que define cada "Nó" do circuito
         class Particle {
             constructor() {
                 this.x = Math.random() * width;
                 this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * 0.8; // Velocidade X
-                this.vy = (Math.random() - 0.5) * 0.8; // Velocidade Y
+                this.vx = (Math.random() - 0.5) * 0.8; 
+                this.vy = (Math.random() - 0.5) * 0.8; 
                 this.radius = Math.random() * 2 + 1;
-                // Alterna entre Ciano e Roxo
                 this.color = Math.random() > 0.5 ? '#00f0ff' : '#b026ff'; 
                 this.pulseCounter = Math.random() * Math.PI * 2;
             }
@@ -250,7 +385,6 @@
                 this.x += this.vx;
                 this.y += this.vy;
                 
-                // Bater nas bordas e voltar
                 if (this.x < 0 || this.x > width) this.vx *= -1;
                 if (this.y < 0 || this.y > height) this.vy *= -1;
 
@@ -258,31 +392,27 @@
             }
 
             draw() {
-                // Efeito de pulsação suave
                 const currentRadius = this.radius + Math.sin(this.pulseCounter) * 0.5;
-                
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, currentRadius, 0, Math.PI * 2);
                 ctx.fillStyle = this.color;
                 ctx.shadowBlur = 15;
                 ctx.shadowColor = this.color;
                 ctx.fill();
-                ctx.shadowBlur = 0; // Reset
+                ctx.shadowBlur = 0;
             }
         }
 
-        // Criar as partículas de acordo com o tamanho da tela
         function initParticles() {
             particles = [];
-            const numberOfParticles = Math.floor((width * height) / 12000); // Densidade
+            const numberOfParticles = Math.floor((width * height) / 12000); 
             for(let i = 0; i < numberOfParticles; i++) {
                 particles.push(new Particle());
             }
         }
         initParticles();
-        window.addEventListener('resize', initParticles); // Recriar se a tela mudar muito
+        window.addEventListener('resize', initParticles);
 
-        // Loop principal da animação
         function animate() {
             ctx.clearRect(0, 0, width, height);
             
@@ -290,27 +420,24 @@
                 particles[i].update();
                 particles[i].draw();
                 
-                // Desenhar linhas conectando nós próximos
                 for (let j = i + 1; j < particles.length; j++) {
                     const dx = particles[i].x - particles[j].x;
                     const dy = particles[i].y - particles[j].y;
                     const dist = Math.sqrt(dx*dx + dy*dy);
                     
-                    const maxDist = 140; // Distância máxima para conectar
+                    const maxDist = 140; 
                     
                     if (dist < maxDist) {
                         ctx.beginPath();
                         ctx.moveTo(particles[i].x, particles[i].y);
                         ctx.lineTo(particles[j].x, particles[j].y);
                         
-                        // Gradiente de opacidade baseado na distância
                         const opacity = 1 - (dist / maxDist);
                         
-                        // Decide a cor da linha baseado nos nós conectados
                         if (particles[i].color === '#00f0ff' || particles[j].color === '#00f0ff') {
-                            ctx.strokeStyle = `rgba(0, 240, 255, ${opacity * 0.6})`; // Ciano domina
+                            ctx.strokeStyle = `rgba(0, 240, 255, ${opacity * 0.6})`; 
                         } else {
-                            ctx.strokeStyle = `rgba(176, 38, 255, ${opacity * 0.6})`; // Roxo
+                            ctx.strokeStyle = `rgba(176, 38, 255, ${opacity * 0.6})`; 
                         }
                         
                         ctx.lineWidth = 1;
